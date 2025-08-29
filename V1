@@ -1,0 +1,13 @@
+if getgenv().SettingFarm["Auto Chat"]["Enabled"] then
+    task.spawn(function()
+        while true do
+            pcall(function()
+                game:GetService("ReplicatedStorage").DefaultChatSystemChatEvents.SayMessageRequest:FireServer(
+                    getgenv().SettingFarm["Auto Chat"]["Text"],
+                    "All"
+                )
+            end)
+            wait(tonumber(getgenv().SettingFarm["Auto Chat"]["Delay"]))
+        end
+    end)
+end
